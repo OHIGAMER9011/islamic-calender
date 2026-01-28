@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Calendar</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl mx-auto p-4 md:p-6 flex items-center justify-between">
+        <div>
+            <h1 class="font-heading text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Islamic Calendar
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1" id="current-full-date">
+                <!-- Javascript will populate this -->
+                Loading...
+            </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="today-btn"
+                class="hidden md:flex px-4 py-2 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors dark:bg-emerald-900/30 dark:text-emerald-400 dark:hover:bg-emerald-900/50">
+                Today
+            </button>
+            <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+            <button id="theme-toggle"
+                class="p-2.5 rounded-xl hover:bg-slate-100 text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 transition-all active:scale-95"
+                aria-label="Toggle Theme">
+                <i data-lucide="moon" class="w-5 h-5"></i>
+            </button>
+            <button id="settings-toggle"
+                class="p-2.5 rounded-xl hover:bg-slate-100 text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 transition-all active:scale-95"
+                aria-label="Settings">
+                <i data-lucide="settings-2" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation & Month Display -->
+    <div class="w-full max-w-4xl mx-auto px-4 md:px-6 mb-6">
+        <div
+            class="flex flex-col md:flex-row gap-4 items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+            <button id="prev-month"
+                class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors group">
+                <i data-lucide="chevron-left"
+                    class="w-6 h-6 text-slate-400 group-hover:text-emerald-600 transition-colors"></i>
+            </button>
+
+            <div class="text-center order-first md:order-none w-full md:w-auto">
+                <h2 id="month-display"
+                    class="font-heading text-xl md:text-2xl font-semibold text-slate-800 dark:text-slate-100 w-full md:w-48">
+                    <!-- September 2026 -->
+                </h2>
+                <div id="hijri-month-display" class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <!-- Rabi' al-Awwal 1448 -->
+                </div>
+            </div>
+
+            <button id="next-month"
+                class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors group">
+                <i data-lucide="chevron-right"
+                    class="w-6 h-6 text-slate-400 group-hover:text-emerald-600 transition-colors"></i>
+            </button>
+        </div>
+
+        <!-- Legend -->
+        <div
+            class="flex items-center justify-center gap-4 mt-4 text-[10px] md:text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+            <div class="flex items-center gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-full ring-2 ring-emerald-500 ring-offset-1 dark:ring-offset-slate-950">
+                </div>
+                <span>Today</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <div
+                    class="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-200 dark:bg-emerald-900/30 dark:border-emerald-800">
+                </div>
+                <span>Friday</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <div
+                    class="w-2.5 h-2.5 rounded-sm bg-amber-50 border border-amber-200 dark:bg-amber-900/30 dark:border-amber-800">
+                </div>
+                <span>Ramadan</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+                <span>Event</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <main class="w-full max-w-4xl mx-auto px-4 md:px-6 pb-20 flex-grow">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 mb-4">
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Sun</div>
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Mon</div>
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Tue</div>
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Wed</div>
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Thu</div>
+            <div
+                class="text-center text-xs font-semibold text-emerald-600 dark:text-emerald-500 uppercase tracking-wider py-2">
+                Fri</div>
+            <div class="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2">Sat</div>
+        </div>
+
+        <!-- Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2 md:gap-4">
+            <!-- JS will populate this -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-8 text-slate-400 dark:text-slate-600 text-xs">
+        <p>Islamic dates may vary depending on moon sighting.</p>
+        <p class="mt-2 text-[10px] opacity-70">Designed with minimal aesthetics</p>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Event/Date Details Modal -->
+    <dialog id="details-modal"
+        class="backdrop:backdrop-blur-sm backdrop:bg-slate-900/20 bg-transparent p-0 open:animate-in open:fade-in open:zoom-in-95 backdrop:animate-in backdrop:fade-in">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-6 w-full max-w-sm border border-slate-100 dark:border-slate-800 mx-auto">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span id="modal-event-tag"
+                        class="hidden inline-block px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 mb-2">Event</span>
+                    <h3 id="modal-date-gregorian"
+                        class="font-heading text-2xl font-bold text-slate-800 dark:text-white"></h3>
+                    <p id="modal-date-hijri" class="text-emerald-600 dark:text-emerald-400 font-medium"></p>
+                </div>
+                <button
+                    class="modal-close p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-slate-400"></i>
+                </button>
+            </div>
+
+            <div id="modal-event-content" class="py-4 border-t border-slate-100 dark:border-slate-800 hidden">
+                <p class="text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                    <span id="modal-event-name" class="font-medium"></span>
+                </p>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <button
+                    class="modal-close text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Settings Modal -->
+    <dialog id="settings-modal"
+        class="backdrop:backdrop-blur-sm backdrop:bg-slate-900/20 bg-transparent p-0 open:animate-in open:fade-in open:zoom-in-95 backdrop:animate-in backdrop:fade-in">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-6 w-full max-w-sm border border-slate-100 dark:border-slate-800 mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-heading text-lg font-bold text-slate-800 dark:text-white">Settings</h3>
+                <button
+                    class="modal-close p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-slate-400"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Hijri Adjustment -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Hijri Date
+                        Adjustment</label>
+                    <div
+                        class="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <button id="adj-minus"
+                            class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-lg shadow-sm text-slate-500 hover:text-emerald-600 transition-all">-</button>
+                        <span id="adj-value"
+                            class="flex-1 text-center font-mono font-medium text-slate-800 dark:text-slate-200">0</span>
+                        <button id="adj-plus"
+                            class="p-2 hover:bg-white dark:hover:bg-slate-700 rounded-lg shadow-sm text-slate-500 hover:text-emerald-600 transition-all">+</button>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2">Adjust if the moon sighting differs (+/- 2 days).</p>
+                </div>
+
+                <!-- Theme (Redundant functionality as there is a toggle in header, but good for completeness) -->
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Dark Mode</span>
+                    <button id="settings-theme-toggle"
+                        class="w-12 h-6 bg-slate-200 dark:bg-slate-700 rounded-full relative transition-colors">
+                        <span
+                            class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow-sm transition-transform duration-300 dark:translate-x-6"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
